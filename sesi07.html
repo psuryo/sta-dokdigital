@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesi 7 — Retensi, Pemusnahan &amp; Integrasi Akhir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EEE3; --paper-raised:#FAF8F2; --ink:#22262B; --ink-soft:#585B52;
+    --navy:#1E3A52; --navy-deep:#13293D; --kraft:#9C6B30; --stamp:#A6402B; --sage:#4E6F5C;
+    --line:#D9D2C0; --line-strong:#C3B99E;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;color:var(--navy-deep);margin:0;}
+  a{color:var(--navy);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+  header.cover{background:var(--navy-deep);color:var(--paper-raised);padding:48px 0 40px;position:relative;overflow:hidden;}
+  header.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px);pointer-events:none;}
+  .cover-inner{position:relative;}
+  .back{display:inline-block;font-size:14px;color:#9FB3C2;text-decoration:none;margin-bottom:22px;}
+  .back:hover{color:#fff;}
+  .eyebrow-row{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .course-code{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#C9B98C;border:1px solid rgba(201,185,140,.45);border-radius:3px;padding:3px 9px;}
+  .doc-type{font-size:14px;color:#9FB3C2;}
+  header.cover h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;max-width:20ch;color:#fff;}
+  .cover-sub{margin-top:14px;font-size:17px;color:#C7D3DA;max-width:56ch;}
+  .cover-meta{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid rgba(255,255,255,.18);}
+  .cover-meta div{padding:14px 20px 0;border-left:1px solid rgba(255,255,255,.18);}
+  .cover-meta div:first-child{border-left:none;padding-left:0;}
+  .cover-meta .label{font-size:12px;color:#8EA2B1;margin-bottom:2px;}
+  .cover-meta .value{font-size:15px;color:#F2EEE3;font-weight:500;}
+
+  section{padding:44px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;}
+  .section-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--kraft);}
+  section h2{font-size:26px;}
+  section h3{font-size:19px;margin:28px 0 8px;}
+  p{max-width:72ch;margin:0 0 12px;}
+  .lede{color:var(--ink-soft);font-size:17px;}
+  ul.plain,ol.plain{max-width:72ch;padding-left:20px;margin:0 0 12px;}
+  ul.plain li,ol.plain li{margin-bottom:6px;}
+
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:8px 0 16px;}
+  table{width:100%;border-collapse:collapse;background:var(--paper-raised);min-width:640px;}
+  th{background:var(--navy-deep);color:#F2EEE3;font-weight:500;font-size:13px;text-align:left;padding:10px 14px;}
+  td{padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;vertical-align:top;}
+  tr:nth-child(even) td{background:#EFEADC;}
+  td.mono,td code{font-family:"IBM Plex Mono",monospace;font-size:13px;}
+  td.score{font-weight:600;color:var(--kraft);white-space:nowrap;}
+
+  pre{background:var(--navy-deep);color:#E6EDF1;border-radius:4px;padding:16px 18px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.6;margin:8px 0 16px;max-width:760px;}
+  code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#E7E1CF;padding:1px 5px;border-radius:3px;}
+  pre code{background:none;padding:0;font-size:inherit;}
+  .cm{color:#8EA2B1;}
+
+  .flow{list-style:none;margin:0;padding:0;max-width:820px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-raised);}
+  .flow li{display:flex;gap:18px;padding:16px 20px;border-top:1px solid var(--line);}
+  .flow li:first-child{border-top:none;}
+  .flow .no{flex:0 0 28px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:22px;line-height:1.2;color:var(--kraft);}
+  .flow strong{display:block;color:var(--navy-deep);}
+  .flow span.d{font-size:14.5px;color:var(--ink-soft);}
+
+  h4{font-family:"IBM Plex Sans",sans-serif;font-size:16px;font-weight:600;color:var(--navy-deep);margin:22px 0 6px;}
+  h4 code{font-size:.9em;}
+  .box{max-width:72ch;border-left:3px solid var(--stamp);background:var(--paper-raised);padding:14px 18px;margin:16px 0;font-size:15px;}
+  .box strong{color:var(--stamp);}
+  footer{padding:36px 0 56px;text-align:center;color:var(--ink-soft);font-size:13.5px;}
+  footer a{margin:0 10px;}
+
+  .sistem{display:flex;flex-wrap:wrap;align-items:stretch;max-width:900px;margin:12px 0 20px;}
+  .sistem .node{flex:1 1 150px;background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:4px;padding:12px 14px;}
+  .sistem .node b{display:block;font-family:"Fraunces",Georgia,serif;color:var(--navy-deep);font-size:16px;margin-bottom:2px;}
+  .sistem .node span{font-size:13.5px;color:var(--ink-soft);}
+  .sistem .panah{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--kraft);font-size:20px;}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap cover-inner">
+    <a class="back" href="index.html">← Kembali ke RPS</a>
+    <div class="eyebrow-row">
+      <span class="course-code">MDD · Sesi 7</span>
+      <span class="doc-type">Pertemuan Minggu 7</span>
+    </div>
+    <h1>Retensi, Pemusnahan &amp; Integrasi Akhir</h1>
+    <p class="cover-sub">Menutup siklus hidup dokumen: menemukan arsip yang masa simpannya habis, mengusulkannya untuk dimusnahkan lewat alur persetujuan, lalu memastikan seluruh modul sesi 2 sampai 7 bekerja sebagai satu sistem.</p>
+    <div class="cover-meta">
+      <div><div class="label">Metode</div><div class="value">Praktikum lab, diskusi etika kearsipan</div></div>
+      <div><div class="label">Bobot tugas</div><div class="value">15%</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tujuan">
+    <div class="section-head"><span class="section-num">A</span><h2>Tujuan Pembelajaran</h2></div>
+    <p class="lede">Setelah sesi ini, Anda mampu merancang retensi dan pemusnahan otomatis yang aman untuk arsip studi kasus kelompok Anda, serta menunjukkan bahwa seluruh modul berjalan end-to-end.</p>
+    <ol class="plain">
+      <li>Menjelaskan retensi, Jadwal Retensi Arsip (JRA), penyusutan, dan perbedaan arsip yang dimusnahkan dengan yang dipermanenkan.</li>
+      <li>Menyusun JRA latihan untuk setiap kategori pada <code>SKEMA</code> dan memindai arsip yang sudah melewati masa retensinya dengan trigger terjadwal.</li>
+      <li>Membangun alur usulan, persetujuan, dan pemusnahan yang meninggalkan jejak, memakai <code>setTrashed()</code>.</li>
+      <li>Menguji integrasi seluruh modul dengan skenario end-to-end, serta menimbang sisi etika pemusnahan arsip.</li>
+    </ol>
+    <p><strong>Prasyarat:</strong> skrip sesi 2 sampai 6 sudah berjalan, termasuk fungsi <code>lembar()</code> dan <code>catatLog()</code> serta lembar <code>Agenda</code>, <code>Akses</code>, dan <code>Log</code> dari sesi 6. Siapkan satu akun Google uji sebagai pejabat yang memutuskan pemusnahan. Gunakan hanya dokumen uji, karena sesi ini memindahkan file ke Sampah.</p>
+  </section>
+
+  <section id="alur">
+    <div class="section-head"><span class="section-num">B</span><h2>Alur Kegiatan</h2></div>
+    <ol class="flow">
+      <li><span class="no">1</span><div><strong>Pembukaan &amp; review sesi 6</strong><span class="d">Memeriksa hasil tugas sesi 6 dan membahas kendala pada distribusi, notifikasi, dan pencabutan akses.</span></div></li>
+      <li><span class="no">2</span><div><strong>Konsep retensi, JRA, dan pemusnahan</strong><span class="d">Siklus aktif, inaktif, dan nasib akhir arsip; alur persetujuan; trigger terjadwal.</span></div></li>
+      <li><span class="no">3</span><div><strong>Diskusi etika kearsipan</strong><span class="d">Kelompok membahas tiga kasus pemusnahan yang bermasalah, lalu menyusun JRA latihan untuk studi kasusnya.</span></div></li>
+      <li><span class="no">4</span><div><strong>Praktikum: retensi, pemusnahan, dan integrasi</strong><span class="d">Menulis pemindai retensi, lembar usulan, fungsi pemusnahan, dan pemeriksa sistem.</span></div></li>
+      <li><span class="no">5</span><div><strong>Uji end-to-end, progres kelompok &amp; persiapan UAS</strong><span class="d">Menjalankan skenario dari Form sampai pemusnahan, lalu memperbarui laporan progres dan rencana demo.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="materi">
+    <div class="section-head"><span class="section-num">C</span><h2>Materi Pembelajaran</h2></div>
+
+    <h3>1. Retensi dan Jadwal Retensi Arsip</h3>
+    <p>Arsip tidak disimpan selamanya. Setiap jenis arsip punya masa simpan, dan sesudahnya ada keputusan: dimusnahkan atau dipermanenkan. Tanpa keputusan ini, penyimpanan menumpuk, dokumen yang sudah tidak berguna ikut menjadi risiko kebocoran, dan arsip yang sebenarnya bernilai sejarah justru tidak dijaga.</p>
+    <div class="table-scroll">
+      <table style="min-width:640px">
+        <thead><tr><th>Istilah</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><b>Retensi</b></td><td>Lama suatu arsip wajib disimpan, dihitung dari kejadian tertentu</td></tr>
+          <tr><td><b>JRA</b></td><td>Jadwal Retensi Arsip: tabel yang menetapkan masa simpan dan nasib akhir tiap jenis arsip</td></tr>
+          <tr><td><b>Arsip aktif / inaktif</b></td><td>Aktif masih sering dipakai; inaktif jarang dipakai tetapi masih harus disimpan</td></tr>
+          <tr><td><b>Penyusutan</b></td><td>Pengurangan arsip: dipindahkan, dimusnahkan, atau diserahkan sebagai arsip statis</td></tr>
+          <tr><td><b>Musnah / Permanen</b></td><td>Nasib akhir arsip: dihancurkan setelah retensi, atau dipertahankan karena bernilai guna jangka panjang</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box"><strong>JRA di sesi ini hanya latihan.</strong> Angka tahun pada kode tidak berasal dari JRA resmi mana pun. Di organisasi sungguhan, ikuti JRA yang berlaku dan peraturan kearsipan yang mengikat. Penghitungan retensi dari tanggal diterima juga penyederhanaan; pada JRA nyata, hitungan sering dimulai dari selesainya urusan atau berakhirnya tahun berkas.</div>
+
+    <h3>2. Pemusnahan: dari usulan sampai pelaksanaan</h3>
+    <p>Pemusnahan arsip tidak boleh menjadi keputusan satu orang atau satu skrip. Praktik nyata punya beberapa tahap, dan sistem kita menirunya dalam bentuk sederhana.</p>
+    <div class="table-scroll">
+      <table style="min-width:680px">
+        <thead><tr><th>Tahap</th><th>Di praktik kearsipan</th><th>Di sistem kita</th></tr></thead>
+        <tbody>
+          <tr><td>1. Pemindaian</td><td>Arsip yang melewati retensi diidentifikasi</td><td><code>pindaiRetensi()</code> terjadwal mingguan</td></tr>
+          <tr><td>2. Usulan</td><td>Daftar arsip diajukan untuk dimusnahkan</td><td>Baris berstatus <b>Diusulkan</b> di lembar <code>Usulan</code></td></tr>
+          <tr><td>3. Penilaian dan persetujuan</td><td>Pihak berwenang meninjau dan memutuskan</td><td>Pejabat mengisi Status dan kolom <b>Disetujui Oleh</b></td></tr>
+          <tr><td>4. Pelaksanaan</td><td>Arsip dimusnahkan</td><td><code>musnahkanYangDisetujui()</code> dijalankan manual, memakai <code>setTrashed(true)</code></td></tr>
+          <tr><td>5. Bukti</td><td>Berita acara pemusnahan</td><td>Lembar <code>Log</code> dan kolom Dimusnahkan di lembar <code>Usulan</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box"><strong>Pemindaian dijadwalkan, pemusnahan dijalankan manual.</strong> Menjadwalkan pemusnahan membuat sistem bisa menghapus arsip tanpa ada orang yang memutuskan. Karena itu hanya pemindaian dan notifikasi yang otomatis; pelaksanaannya sengaja menunggu petugas.</div>
+    <div class="box"><strong><code>setTrashed(true)</code> bukan penghapusan permanen.</strong> File masuk Sampah Drive dan masih bisa dipulihkan; Drive menghapusnya secara permanen setelah beberapa waktu (sekitar 30 hari menurut pengaturan standar). Itu berguna sebagai jaring pengaman latihan, tetapi untuk arsip sensitif sungguhan, pemusnahan yang tuntas perlu langkah tambahan di luar skrip ini. Kosongkan Sampah hanya bila Anda yakin.</div>
+
+    <h4>Diskusi etika: tiga kasus</h4>
+    <ol class="plain">
+      <li>Skrip menandai surat perjanjian sebagai kategori Umum (retensi 2 tahun), padahal isinya perjanjian jangka panjang yang masih berlaku. Siapa yang bertanggung jawab, dan pengaman apa yang kurang?</li>
+      <li>Organisasi sedang diaudit, dan sebuah arsip keuangan baru saja melewati masa retensinya. Haruskah tetap dimusnahkan? Apa fungsi status <b>Ditahan</b> pada lembar <code>Usulan</code>?</li>
+      <li>Seorang pimpinan meminta satu surat yang memberatkan "dihapus saja dari sistem" sebelum masa retensinya habis. Apa yang harus dilakukan petugas arsip, dan apa yang dicatat sistem?</li>
+    </ol>
+
+    <h3>3. Time-driven trigger</h3>
+    <p>Trigger berbasis waktu menjalankan fungsi tanpa ada orang yang membuka skrip. Sesi 6 sudah memakai <code>everyDays(1).atHour(1)</code>. Sesi ini memakai jadwal mingguan.</p>
+    <div class="table-scroll">
+      <table style="min-width:680px">
+        <thead><tr><th>Metode</th><th>Contoh</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">everyMinutes / everyHours</td><td class="mono">everyHours(6)</td><td>Berulang pada selang tertentu</td></tr>
+          <tr><td class="mono">everyDays + atHour</td><td class="mono">everyDays(1).atHour(1)</td><td>Setiap hari pada rentang satu jam</td></tr>
+          <tr><td class="mono">everyWeeks + onWeekDay</td><td class="mono">everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY)</td><td>Setiap pekan pada hari tertentu</td></tr>
+          <tr><td class="mono">onMonthDay</td><td class="mono">onMonthDay(1).atHour(2)</td><td>Setiap bulan pada tanggal tertentu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Satu eksekusi skrip punya batas waktu (sekitar enam menit pada akun biasa). Untuk arsip yang sangat besar, pemindaian perlu dipecah per kelompok; untuk latihan ini jumlah barisnya masih kecil.</p>
+
+    <h4>Sintaks baru yang dipakai</h4>
+    <div class="table-scroll">
+      <table style="min-width:700px">
+        <thead><tr><th>Layanan</th><th>Metode</th><th>Fungsinya</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">File</td><td class="mono">file.setTrashed(true)</td><td>Memindahkan file ke Sampah Drive</td></tr>
+          <tr><td class="mono">Date</td><td class="mono">getFullYear() / setFullYear(tahun)</td><td>Membaca dan mengubah tahun, dipakai untuk menghitung tanggal jatuh tempo retensi</td></tr>
+          <tr><td class="mono">Set</td><td class="mono">new Set(daftar), set.has(nilai)</td><td>Kumpulan nilai unik dengan pemeriksaan keberadaan yang cepat</td></tr>
+          <tr><td class="mono">String</td><td class="mono">teks.match(/\/d\/([-\w]+)/)</td><td>Mengambil bagian teks dengan pola, dipakai untuk mengambil ID dari tautan Drive</td></tr>
+          <tr><td class="mono">SpreadsheetApp</td><td class="mono">newDataValidation().requireValueInList(daftar, true)</td><td>Membatasi isi sel pada pilihan tertentu (dropdown)</td></tr>
+          <tr><td class="mono">Spreadsheet</td><td class="mono">spreadsheet.getUrl()</td><td>Mengambil alamat Spreadsheet, untuk dikirim di email usulan</td></tr>
+          <tr><td class="mono">ScriptApp</td><td class="mono">timeBased().everyWeeks(1).onWeekDay(...)</td><td>Membuat trigger mingguan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. Integrasi akhir: peta seluruh modul</h3>
+    <p>Pada UAS, sistem Anda dinilai sebagai satu kesatuan, bukan enam skrip terpisah. Peta ini membantu memeriksa bahwa setiap tahap siklus hidup dokumen punya fungsi dan meninggalkan bukti.</p>
+    <div class="table-scroll">
+      <table style="min-width:720px">
+        <thead><tr><th>Sesi</th><th>Tahap siklus</th><th>Fungsi utama</th><th>Bukti yang tertinggal</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>Penerimaan &amp; pencatatan</td><td class="mono">catatSuratMasuk (trigger Form)</td><td>Baris baru di <code>Agenda</code></td></tr>
+          <tr><td>3</td><td>Klasifikasi &amp; metadata</td><td class="mono">SKEMA, setDescription</td><td>Kategori, kode arsip, deskripsi file</td></tr>
+          <tr><td>4</td><td>Penamaan &amp; penyimpanan</td><td class="mono">setName, folder tahun/kategori</td><td>Nama file berpola, folder sesuai skema</td></tr>
+          <tr><td>5</td><td>Pencarian</td><td class="mono">cariMetadata, cariIsi</td><td><code>CARI_AGENDA</code>, <code>CARI_ISI</code></td></tr>
+          <tr><td>6</td><td>Distribusi &amp; pengamanan</td><td class="mono">bagikanSesuaiPeran, cabutAksesKedaluwarsa</td><td><code>BERIKAN_AKSES</code>, <code>CABUT_AKSES</code></td></tr>
+          <tr><td>7</td><td>Retensi &amp; pemusnahan</td><td class="mono">pindaiRetensi, musnahkanYangDisetujui</td><td><code>USUL_MUSNAH</code>, <code>MUSNAH</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sistem">
+      <div class="node"><b>Pindai terjadwal</b><span>Mingguan; mencari arsip yang lewat retensi</span></div>
+      <div class="panah">→</div>
+      <div class="node"><b>Lembar Usulan</b><span>Status Diusulkan; email ke pejabat</span></div>
+      <div class="panah">→</div>
+      <div class="node"><b>Keputusan</b><span>Pejabat mengisi Status dan namanya</span></div>
+      <div class="panah">→</div>
+      <div class="node"><b>Pemusnahan manual</b><span>setTrashed, tutup akses, tandai agenda</span></div>
+      <div class="panah">→</div>
+      <div class="node"><b>Log</b><span>Setiap langkah tercatat</span></div>
+    </div>
+
+    <h3>5. Praktikum: retensi, pemusnahan, dan integrasi</h3>
+
+    <h4>Langkah 1. Siapkan lembar</h4>
+    <ol class="plain">
+      <li>Buat lembar baru bernama persis <code>Usulan</code> dengan judul kolom: <b>ID File, Nomor Arsip, Kategori, Tanggal Terima, Jatuh Retensi, Diusulkan, Status, Disetujui Oleh, Dimusnahkan</b>.</li>
+      <li>Pada lembar <code>Agenda</code>, tambahkan judul kolom ke-11: <b>Status Arsip</b>.</li>
+    </ol>
+
+    <h4>Langkah 2. Tentukan JRA latihan</h4>
+    <p>Sesuaikan kategori dengan skema kelompok Anda. Beri nilai <code>"Permanen"</code> pada setidaknya satu kategori supaya Anda bisa menguji bahwa arsip permanen tidak pernah diusulkan. Ganti <code>GANTI_EMAIL_PEJABAT</code> dengan akun uji.</p>
+    <pre><code><span class="cm">// JRA latihan. Angka ini hanya contoh, bukan JRA resmi organisasi mana pun.</span>
+<span class="cm">// tahun = lama arsip disimpan sejak tanggal diterima; akhir = nasib akhir arsip</span>
+<span class="cm">// Kunci harus sama persis dengan kunci pada SKEMA</span>
+const JRA = {
+  "Umum":        { tahun: 2,  akhir: "Musnah" },
+  "Kepegawaian": { tahun: 10, akhir: "Permanen" },
+  "Keuangan":    { tahun: 5,  akhir: "Musnah" },
+  "Akademik":    { tahun: 3,  akhir: "Musnah" }
+};
+<span class="cm">// Penerima usulan pemusnahan: ganti dengan akun uji kelompok Anda</span>
+const PEJABAT_EMAIL = "GANTI_EMAIL_PEJABAT";</code></pre>
+
+    <h4>Langkah 3. Fungsi bantu</h4>
+    <p>Tiga fungsi kecil ini menjaga modul sesi 2, 5, dan 6 tetap sinkron saat arsip dimusnahkan.</p>
+    <pre><code><span class="cm">// Mengambil ID file dari tautan Drive yang tersimpan di buku agenda</span>
+function ambilIdFile(tautan) {
+  const cocok = String(tautan).match(/\/d\/([-\w]+)/);
+  return cocok ? cocok[1] : "";
+}
+
+<span class="cm">// Menulis status arsip (kolom 11) pada baris agenda yang nomor arsipnya cocok</span>
+function tandaiAgenda(nomorArsip, status) {
+  const sheet = lembar("Agenda");
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i &lt; data.length; i++) {
+    if (String(data[i][8]) === String(nomorArsip)) {   <span class="cm">// kolom 9 = Kode Arsip</span>
+      sheet.getRange(i + 1, 11).setValue(status);
+      return;
+    }
+  }
+}
+
+<span class="cm">// Akses yang masih "Aktif" untuk file yang dimusnahkan ditutup agar trigger sesi 6 tidak mengurusnya lagi</span>
+function tutupAksesFile(idFile) {
+  const sheet = lembar("Akses");
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i &lt; data.length; i++) {
+    if (data[i][0] === idFile &amp;&amp; data[i][6] === "Aktif") {
+      sheet.getRange(i + 1, 7).setValue("Ditutup");
+    }
+  }
+}</code></pre>
+
+    <h4>Langkah 4. Pemindai retensi, notifikasi, dan trigger</h4>
+    <p>Pemindai membaca lembar <code>Agenda</code>, menghitung tanggal jatuh tempo, dan menambahkan baris ke lembar <code>Usulan</code>. Jalankan <code>pasangTriggerRetensi</code> dan <code>pasangValidasiStatus</code> masing-masing sekali, dan setujui izin yang diminta.</p>
+    <pre><code>function pindaiRetensi() {
+  const agenda = lembar("Agenda").getDataRange().getValues();
+  const usulan = lembar("Usulan");
+  <span class="cm">// Set berisi nomor arsip yang sudah pernah diusulkan, agar tidak diusulkan dua kali</span>
+  const sudah = new Set(usulan.getDataRange().getValues().slice(1).map(function (b) {
+    return String(b[1]);
+  }));
+  const sekarang = new Date();
+  let baru = 0;
+
+  for (let i = 1; i &lt; agenda.length; i++) {
+    const [noAgenda, tglTerima, nomorSurat, pengirim, perihal, jenis,
+           tautan, kategori, kodeArsip] = agenda[i];
+
+    if (!kodeArsip || !(tglTerima instanceof Date)) continue;
+    const aturan = JRA[kategori];
+    if (!aturan || aturan.akhir !== "Musnah") continue;   <span class="cm">// Permanen tidak pernah diusulkan</span>
+    if (sudah.has(String(kodeArsip))) continue;
+
+    const jatuhTempo = new Date(tglTerima.getTime());
+    jatuhTempo.setFullYear(jatuhTempo.getFullYear() + aturan.tahun);
+    if (jatuhTempo &gt; sekarang) continue;                  <span class="cm">// masa retensi belum habis</span>
+
+    usulan.appendRow([ambilIdFile(tautan), kodeArsip, kategori, tglTerima,
+                      jatuhTempo, sekarang, "Diusulkan", "", ""]);
+    catatLog("USUL_MUSNAH", kodeArsip, kategori + ", retensi " + aturan.tahun + " tahun");
+    baru++;
+  }
+
+  catatLog("PINDAI_RETENSI", "", baru + " usulan baru");
+  if (baru &gt; 0) {
+    try {
+      kirimNotifikasiUsulan(baru);
+    } catch (err) {
+      catatLog("GAGAL_EMAIL_USULAN", "", err.message);
+    }
+  }
+}
+
+<span class="cm">// Email singkat: hanya jumlah dan tautan ke lembar Usulan, tanpa isi dokumen</span>
+function kirimNotifikasiUsulan(jumlah) {
+  const tautan = SpreadsheetApp.openById(ID_SPREADSHEET).getUrl();
+  const isi = "Yth. Pejabat Kearsipan,\n\n" +
+    jumlah + " arsip telah melewati masa retensinya dan diusulkan untuk dimusnahkan.\n\n" +
+    "Silakan tinjau lembar Usulan, lalu isi Status dan kolom Disetujui Oleh:\n" + tautan + "\n\n" +
+    "Pesan ini dikirim otomatis oleh sistem arsip.";
+  GmailApp.sendEmail(PEJABAT_EMAIL, "[Arsip " + KODE_UNIT + "] Usulan pemusnahan menunggu keputusan", isi);
+}
+
+<span class="cm">// Dijalankan satu kali: memasang pemindaian mingguan tanpa trigger ganda</span>
+function pasangTriggerRetensi() {
+  const sudahAda = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === "pindaiRetensi";
+  });
+  if (sudahAda) {
+    Logger.log("Trigger sudah terpasang.");
+    return;
+  }
+  ScriptApp.newTrigger("pindaiRetensi")
+    .timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(6).create();
+}
+
+<span class="cm">// Dijalankan satu kali: kolom Status di lembar Usulan hanya menerima pilihan yang sah</span>
+function pasangValidasiStatus() {
+  const sheet = lembar("Usulan");
+  const aturan = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["Diusulkan", "Disetujui", "Ditolak", "Ditahan", "Dimusnahkan"], true)
+    .build();
+  sheet.getRange(2, 7, sheet.getMaxRows() - 1, 1).setDataValidation(aturan);
+}</code></pre>
+
+    <h4>Langkah 5. Fungsi pemusnahan</h4>
+    <p>Fungsi ini hanya memproses baris berstatus <b>Disetujui</b> yang nama pejabatnya terisi.</p>
+    <pre><code><span class="cm">// Dijalankan MANUAL oleh petugas, tidak dipasang pada trigger</span>
+function musnahkanYangDisetujui() {
+  const sheet = lembar("Usulan");
+  const data = sheet.getDataRange().getValues();
+  let jumlah = 0;
+
+  for (let i = 1; i &lt; data.length; i++) {
+    const [idFile, nomorArsip, kategori, tglTerima, jatuhTempo,
+           diusulkan, status, pejabat] = data[i];
+    if (status !== "Disetujui") continue;
+
+    <span class="cm">// Persetujuan tanpa nama pejabat tidak dianggap sah</span>
+    if (!String(pejabat).trim()) {
+      catatLog("TOLAK_MUSNAH", nomorArsip, "Kolom Disetujui Oleh kosong");
+      continue;
+    }
+    try {
+      DriveApp.getFileById(idFile).setTrashed(true);       <span class="cm">// masuk Sampah, bukan terhapus permanen</span>
+      sheet.getRange(i + 1, 7).setValue("Dimusnahkan");
+      sheet.getRange(i + 1, 9).setValue(new Date());
+      tutupAksesFile(idFile);
+      tandaiAgenda(nomorArsip, "Dimusnahkan");
+      catatLog("MUSNAH", nomorArsip, "Disetujui oleh " + pejabat);
+      jumlah++;
+    } catch (err) {
+      catatLog("GAGAL_MUSNAH", nomorArsip, err.message);
+    }
+  }
+  Logger.log(jumlah + " arsip dimusnahkan.");
+}</code></pre>
+
+    <h4>Langkah 6. Tampilkan status di Web App (sesi 5)</h4>
+    <p>Pada <code>cariMetadata</code>, tambahkan <code>statusArsip</code> pada daftar variabel dan pada isian <code>keterangan</code>. Lalu buat versi deployment baru agar perubahan tampil di URL <code>/exec</code>.</p>
+    <pre><code>const [noAgenda, tglTerima, nomorSurat, pengirim, perihal, jenis,
+       tautan, kategori, kodeArsip, namaFile, statusArsip] = data[i];
+...
+keterangan: pengirim + " — " + perihal + (statusArsip ? " [" + statusArsip + "]" : ""),</code></pre>
+
+    <h4>Langkah 7. Pemeriksa sistem</h4>
+    <p>Fungsi ini memeriksa kelengkapan sistem tanpa mengubah apa pun, dan hasilnya bisa dilampirkan sebagai bukti kesiapan UAS. Bila nama fungsi penerima Form di proyek Anda bukan <code>catatSuratMasuk</code>, ubah daftarnya.</p>
+    <pre><code>function periksaSistem() {
+  const hasil = [];
+  const ok = function (benar) { return benar ? "OK     " : "KURANG "; };
+
+  ["Agenda", "Akses", "Log", "Usulan"].forEach(function (nama) {
+    hasil.push(ok(lembar(nama) !== null) + "lembar " + nama);
+  });
+
+  const pemicu = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  ["catatSuratMasuk", "cabutAksesKedaluwarsa", "pindaiRetensi"].forEach(function (f) {
+    hasil.push(ok(pemicu.indexOf(f) !== -1) + "trigger " + f);
+  });
+
+  Object.keys(SKEMA).forEach(function (k) {
+    hasil.push(ok(AKSES_KATEGORI[k] &amp;&amp; JRA[k]) + "kategori " + k + " ada di AKSES_KATEGORI dan JRA");
+  });
+  Object.keys(PERAN).forEach(function (p) {
+    hasil.push(ok(PERAN[p].email.indexOf("GANTI_") !== 0) + "email peran " + p);
+  });
+  hasil.push(ok(PEJABAT_EMAIL.indexOf("GANTI_") !== 0) + "email pejabat");
+
+  Logger.log(hasil.join("\n"));
+}</code></pre>
+
+    <h4>Langkah 8. Uji end-to-end</h4>
+    <ol class="plain">
+      <li>Kirim satu dokumen uji lewat Form (misalnya kategori Umum). Pastikan file muncul di folder yang benar dengan nama berpola, baris agenda terisi, penerima akses menerima email, dan <code>Log</code> berisi <code>BERIKAN_AKSES</code>.</li>
+      <li>Cari dokumen itu di Web App pada mode agenda.</li>
+      <li>Pada lembar <code>Agenda</code>, ubah <b>Tanggal Terima</b> baris itu menjadi tanggal beberapa tahun lalu (lebih lama dari retensi kategorinya). Pastikan selnya tetap bertipe tanggal.</li>
+      <li>Jalankan <code>pindaiRetensi</code>. Baris berstatus <b>Diusulkan</b> harus muncul di <code>Usulan</code>, <code>Log</code> berisi <code>USUL_MUSNAH</code>, dan pejabat menerima email.</li>
+      <li>Jalankan <code>pindaiRetensi</code> lagi. Tidak boleh ada baris ganda.</li>
+      <li>Coba lebih dulu: ubah Status menjadi <b>Disetujui</b> tanpa mengisi <b>Disetujui Oleh</b>, lalu jalankan <code>musnahkanYangDisetujui</code>. Tidak boleh ada yang dimusnahkan, dan <code>Log</code> berisi <code>TOLAK_MUSNAH</code>.</li>
+      <li>Isi <b>Disetujui Oleh</b>, jalankan lagi. File harus masuk Sampah Drive, Status menjadi <b>Dimusnahkan</b>, status di <code>Agenda</code> terisi, dan <code>Log</code> berisi <code>MUSNAH</code>.</li>
+      <li>Buka Web App: dokumen itu kini tampil dengan keterangan <b>[Dimusnahkan]</b>.</li>
+      <li>Ulangi dengan kategori <b>Permanen</b>: arsipnya tidak boleh muncul di <code>Usulan</code> meski tanggalnya sudah lama.</li>
+      <li>Jalankan <code>periksaSistem</code> dan pastikan tidak ada baris <code>KURANG</code>.</li>
+    </ol>
+
+    <h3>6. Pemecahan masalah</h3>
+    <div class="table-scroll">
+      <table style="min-width:700px">
+        <thead><tr><th>Gejala</th><th>Penyebab umum</th><th>Perbaikan</th></tr></thead>
+        <tbody>
+          <tr><td>Pemindaian tidak menghasilkan usulan</td><td>Masa retensi belum lewat, kategori tidak ada di <code>JRA</code>, nasib akhirnya <code>Permanen</code>, sudah pernah diusulkan, atau Tanggal Terima berupa teks, bukan tanggal</td><td>Periksa tiap kemungkinan; ubah format sel tanggal; cek lembar <code>Usulan</code></td></tr>
+          <tr><td><code>GAGAL_MUSNAH</code> dengan pesan file tidak ditemukan</td><td>ID File kosong karena tautan tidak berbentuk <code>/d/ID</code>, atau file sudah dihapus manual</td><td>Periksa kolom ID File di <code>Usulan</code> dan tautan di <code>Agenda</code></td></tr>
+          <tr><td><code>TOLAK_MUSNAH</code> terus muncul</td><td>Status <b>Disetujui</b> tetapi kolom <b>Disetujui Oleh</b> kosong</td><td>Isi nama pejabat; ini perilaku yang disengaja</td></tr>
+          <tr><td>Email usulan tidak terkirim</td><td><code>PEJABAT_EMAIL</code> masih placeholder, izin <code>GmailApp</code> belum disetujui, atau kuota habis</td><td>Cek <code>Log</code> untuk <code>GAGAL_EMAIL_USULAN</code>; ganti alamat; setujui izin</td></tr>
+          <tr><td>Dropdown Status tidak muncul</td><td><code>pasangValidasiStatus</code> belum dijalankan, atau lembar bernama berbeda</td><td>Jalankan fungsinya sekali dan cek nama lembar <code>Usulan</code></td></tr>
+          <tr><td>Web App tidak menampilkan <code>[Dimusnahkan]</code></td><td><code>cariMetadata</code> belum diubah, atau deployment belum diberi versi baru</td><td>Edit fungsinya, lalu <b>Deploy → Manage deployments → ✏ → New version</b></td></tr>
+          <tr><td>Pemindaian berjalan dua kali setiap pekan</td><td>Trigger ganda: satu dipasang manual dan satu lewat <code>pasangTriggerRetensi</code></td><td>Hapus yang berlebih di menu Pemicu</td></tr>
+          <tr><td>Eksekusi berhenti karena melewati batas waktu</td><td>Terlalu banyak baris yang diproses sekaligus</td><td>Batasi jumlah baris per eksekusi, atau proses per kategori</td></tr>
+          <tr><td><code>periksaSistem</code> menandai trigger KURANG</td><td>Trigger belum dipasang, atau nama fungsi penerima Form berbeda</td><td>Pasang trigger yang kurang; sesuaikan nama di daftar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tugas">
+    <div class="section-head"><span class="section-num">D</span><h2>Tugas Praktikum Sesi 7</h2></div>
+    <p class="lede">JRA latihan dirancang bersama kelompok, sedangkan skripnya dikerjakan berpasangan. Semuanya dikumpulkan sebelum UAS (sesi 8).</p>
+    <ol class="plain">
+      <li><b>Susun JRA latihan untuk studi kasus kelompok.</b> Tabel kategori, masa retensi, dan nasib akhir (Musnah atau Permanen), beserta alasan pemilihannya. Sebutkan bahwa angka tersebut latihan.</li>
+      <li><b>Terapkan pemindai retensi terjadwal</b> yang menghasilkan usulan di lembar <code>Usulan</code>, mengirim notifikasi ke pejabat, dan mencatat setiap pemindaian di <code>Log</code>.</li>
+      <li><b>Terapkan alur persetujuan dan pemusnahan</b> dengan syarat nama pejabat terisi. Buktikan bahwa arsip bernasib akhir Permanen tidak pernah diusulkan.</li>
+      <li><b>Integrasikan dengan modul lain:</b> akses ditutup, status agenda diperbarui, dan Web App menampilkan arsip yang dimusnahkan.</li>
+      <li><b>Jalankan uji end-to-end</b> dari Form sampai pemusnahan, dengan tangkapan layar tiap tahap dan hasil <code>periksaSistem</code>.</li>
+      <li><b>Tulis refleksi etika</b> (maksimal satu halaman) tentang satu dari tiga kasus diskusi, dan pengaman apa yang ditambahkan kelompok Anda.</li>
+      <li><b>Siapkan bahan UAS:</b> diagram arsitektur dan alur otomasi, draf laporan teknis singkat, daftar anggota beserta pembagian tugas, dan rencana demo (urutan yang akan diperagakan).</li>
+      <li><b>Perbarui laporan progres kelompok:</b> ubah status tahap Retensi &amp; pemusnahan, lalu tulis kendala dan hal yang masih harus diselesaikan sebelum UAS.</li>
+      <li><b>Kumpulkan:</b> tabel JRA latihan, proyek skrip (akses lihat), tautan Spreadsheet (akses lihat) dengan lembar <code>Usulan</code> dan <code>Log</code>, tangkapan layar uji end-to-end, hasil <code>periksaSistem</code>, refleksi etika, bahan UAS, dan laporan progres terbaru.</li>
+    </ol>
+    <p><b>Tantangan (nilai tambah, tidak wajib):</b> buat <i>Berita Acara Pemusnahan</i> otomatis sebagai Google Dokumen dari baris yang baru dimusnahkan (memakai <code>DocumentApp</code>), lengkap dengan daftar nomor arsip, tanggal, dan nama pejabat.</p>
+
+    <h3>Rubrik penilaian</h3>
+    <p>Penilaian mengacu pada indikator RPS: retensi sesuai JRA dan seluruh modul terintegrasi end-to-end, ditambah kesiapan untuk UAS.</p>
+    <div class="table-scroll">
+      <table style="min-width:560px">
+        <thead><tr><th>Indikator</th><th>Kriteria</th><th>Skor</th></tr></thead>
+        <tbody>
+          <tr><td>Retensi sesuai JRA</td><td>JRA latihan logis dan memuat nasib akhir; pemindai terjadwal tanpa trigger ganda; arsip Permanen tidak diusulkan; tidak ada usulan ganda</td><td class="score">25</td></tr>
+          <tr><td>Alur persetujuan &amp; pemusnahan aman</td><td>Pemusnahan hanya atas persetujuan bernama; pelaksanaan manual; setiap langkah tercatat di <code>Log</code>; penanganan galat</td><td class="score">25</td></tr>
+          <tr><td>Integrasi end-to-end</td><td>Seluruh modul sesi 2 sampai 7 berjalan pada satu skenario; akses, agenda, dan Web App tersinkron; <code>periksaSistem</code> bersih</td><td class="score">30</td></tr>
+          <tr><td>Refleksi, bahan UAS &amp; progres</td><td>Refleksi etika bermakna; diagram dan rencana demo siap; status tahap terisi jujur</td><td class="score">20</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="referensi">
+    <div class="section-head"><span class="section-num">E</span><h2>Bahan Bacaan</h2></div>
+    <ul class="plain">
+      <li>Read, J., &amp; Ginn, M. L. <i>Records Management</i> (edisi terbaru) — bagian retensi dan penyusutan arsip.</li>
+      <li>Peraturan dan pedoman kearsipan yang berlaku (misalnya dari ANRI) tentang Jadwal Retensi Arsip dan pemusnahan arsip.</li>
+      <li>Dokumentasi resmi Google Apps Script — developers.google.com/apps-script (Drive Service: <code>File.setTrashed</code>; Installable Triggers dan <code>ClockTriggerBuilder</code>; Spreadsheet Service: <code>DataValidationBuilder</code>).</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <a href="sesi06.html">← Sesi 6</a>
+  <a href="index.html">Kembali ke RPS</a>
+  <a href="sesi08.html">Sesi 8 (UAS) berikutnya →</a>
+  <div style="margin-top:10px;">Manajemen Dokumen Digital — Philipus Suryo Subandoro</div>
+</footer>
+
+</body>
+</html>
